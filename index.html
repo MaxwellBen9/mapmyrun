@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapMyRun – Running Route Builder</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ── -->
+    <header id="header">
+      <div class="header-left">
+        <button id="btn-sidebar-toggle" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6"  x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="4" r="2" fill="currentColor"/>
+            <path d="M5 20l4-8 3 4 3-6 4 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="logo-text">MapMyRun</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-save" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save Route
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Body ── -->
+    <div id="body">
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+
+        <!-- Build section -->
+        <div class="panel-section">
+          <p class="section-label">Build Route</p>
+          <div class="input-group">
+            <label for="route-name" class="sr-only">Route name</label>
+            <input id="route-name" type="text" placeholder="Route name…" value="My Run" maxlength="50" />
+          </div>
+          <div class="btn-row">
+            <button id="btn-undo" class="btn btn-ghost" disabled>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 14 4 9 9 4"/>
+                <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+              </svg>
+              Undo
+            </button>
+            <button id="btn-clear" class="btn btn-danger-ghost" disabled>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+                <path d="M10 11v6M14 11v6"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+          <p class="hint">Click the map to drop waypoints. Drag markers to adjust. Routes snap to roads automatically.</p>
+        </div>
+
+        <!-- Settings section -->
+        <div class="panel-section">
+          <p class="section-label">Settings</p>
+          <div class="field-row">
+            <label for="pace-input">Pace (min/km)</label>
+            <input id="pace-input" type="number" min="2" max="20" step="0.5" value="6" />
+          </div>
+          <div class="field-row">
+            <label for="unit-select">Unit</label>
+            <select id="unit-select">
+              <option value="km">Kilometers</option>
+              <option value="mi">Miles</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Saved routes -->
+        <div class="panel-section panel-section--grow">
+          <p class="section-label">Saved Routes</p>
+          <div id="route-list">
+            <p class="empty-msg">No saved routes yet.</p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Map + Stats -->
+      <div id="map-wrap">
+        <div id="map"></div>
+
+        <!-- Stats bar -->
+        <div id="stats-bar">
+          <div class="stat">
+            <span class="stat-val" id="stat-distance">0.00</span>
+            <span class="stat-lbl"><span id="stat-unit">km</span></span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-val" id="stat-time">0:00</span>
+            <span class="stat-lbl">est. time</span>
+          </div>
+          <div class="stat-sep"></div>
+          <div class="stat">
+            <span class="stat-val" id="stat-points">0</span>
+            <span class="stat-lbl">waypoints</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /body -->
+  </div><!-- /app -->
+
+  <!-- Toast container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
